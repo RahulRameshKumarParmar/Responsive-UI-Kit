@@ -1,0 +1,45 @@
+.image-heading{
+    text-align: center;
+}
+
+.image-heading h3{
+    font-size: 2rem;
+}
+
+.images{
+    width: 80%;
+    margin: auto;
+}
+
+.images img{
+    width: 100%;
+}
+
+.control-buttons{
+    position: relative;
+}
+
+.control-buttons button i{
+    position: absolute;
+    border: none;
+    font-size: 1.5rem;
+    width: 2rem;
+    padding: 5.2rem 0;
+}
+
+.left-btn i{
+    top: 1.25rem;
+    left: 10%;
+    color: white;
+}
+
+.right-btn i{
+    top: 1.25rem;
+    right: 10%;
+    color: white;
+}
+
+.left-btn i:hover, .right-btn i:hover{
+    background-color: rgba(0, 0, 0, 0.329);
+    cursor: pointer;
+}
