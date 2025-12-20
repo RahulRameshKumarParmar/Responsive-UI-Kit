@@ -96,28 +96,28 @@ const images = [
   "./Images/seagull-9940729.jpg",
 ];
 
-let previousImage = null;
-let currentImage = images[0];
-let nextImage = null
-let imageManagement = () => {
-  if (currentImage === images[0]) {
-    previousImage = null;
-    nextImage = images
+let currentIndex = 0;
+
+let prevImage = () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    updateGallery();
   }
-}
+};
 
-forEach()
+let nextImage = () => {
+  if (currentIndex < images.length - 1) {
+    currentIndex++;
+    updateGallery();
+  }
+};
 
-// document.querySelector(".image-container").innerHTML = images.map((img) => {
-//   return `
-//     <div class='images'>
-//       <img src=${img} alt='images'/>
-//     </div>
-//   `;
-// });
-
-document.querySelector(".gallery").innerHTML = `
+const updateGallery = () => {
+  document.querySelector(".gallery").innerHTML = `
   <div class='images'>
-    <img src=${currentImage} alt='images'/>
+    <img src=${images[currentIndex]} alt='images'/>
   </div>
-  `
+  `;
+};
+
+updateGallery();

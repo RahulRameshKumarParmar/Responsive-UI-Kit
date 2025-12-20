@@ -1,45 +1,74 @@
-.image-heading{
-    text-align: center;
+.image-heading {
+  text-align: center;
 }
 
-.image-heading h3{
-    font-size: 2rem;
+.image-heading h3 {
+  font-size: 2rem;
 }
 
-.images{
-    width: 80%;
-    margin: auto;
+.image-container{
+  position: relative;
 }
 
-.images img{
-    width: 100%;
+.images {
+  width: 80%;
+  height: 10rem;
+  margin: auto;
 }
 
-.control-buttons{
-    position: relative;
+.images img {
+  width: 100%;
+  transition: transform 0.5s ease-in-out;
+  border-radius: 15px;
 }
 
-.control-buttons button i{
-    position: absolute;
-    border: none;
-    font-size: 1.5rem;
-    width: 2rem;
-    padding: 5.2rem 0;
+.left-btn i, .right-btn i {
+  border: none;
+  font-size: 1.5rem;
+  width: 2rem;
+  padding: 2rem 0;
+  color: white;
 }
 
-.left-btn i{
-    top: 1.25rem;
-    left: 10%;
-    color: white;
+.left-btn, .right-btn{
+  position: absolute;
+  border: none;
+  background: transparent;
 }
 
-.right-btn i{
-    top: 1.25rem;
-    right: 10%;
-    color: white;
+.left-btn{
+  top: 50%;
+  left: 12%;
+  transform: translateY(-50%);
 }
 
-.left-btn i:hover, .right-btn i:hover{
-    background-color: rgba(0, 0, 0, 0.329);
-    cursor: pointer;
+.right-btn{
+  top: 50%;
+  transform: translateY(-50%);
+  right: 12%;
+}
+
+.left-btn:hover,
+.right-btn:hover {
+  background-color: rgba(0, 0, 0, 0.329);
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+@media (min-width: 400px) {
+  .images {
+    height: 20rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .images {
+    height: 30rem;
+  }
+}
+
+@media (min-width: 1024px){
+    .images{
+        height: 40rem;
+    }
 }
