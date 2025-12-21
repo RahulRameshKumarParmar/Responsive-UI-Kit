@@ -96,28 +96,33 @@ const images = [
   "./Images/seagull-9940729.jpg",
 ];
 
-let currentIndex = 0;
+const track = document.querySelector(".gallery-track");
+let currentIndex = 1;
+
+// Load all images immediately
+const initGallery = () => {
+  track.innerHTML = images
+    .map((img) => `<img src='${img}' alt='gallery image' />`)
+    .join("");
+};
+
+// The slide function
+const updateGalleryPosition = () => {
+  track.style.transform = `translateX(-${currentIndex * 100}%)`
+}
 
 let prevImage = () => {
   if (currentIndex > 0) {
     currentIndex--;
-    updateGallery();
+    updateGalleryPosition();
   }
 };
 
 let nextImage = () => {
   if (currentIndex < images.length - 1) {
     currentIndex++;
-    updateGallery();
+    updateGalleryPosition();
   }
 };
 
-const updateGallery = () => {
-  document.querySelector(".gallery").innerHTML = `
-  <div class='images'>
-    <img src=${images[currentIndex]} alt='images'/>
-  </div>
-  `;
-};
-
-updateGallery();
+initGallery();
